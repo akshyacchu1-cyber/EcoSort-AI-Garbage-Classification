@@ -1,0 +1,15 @@
+.venv/
+.venv311/
+**/.venv*/
+**/.venv_train/
+.vscode/
+**/__pycache__/
+*.pyc
+.env
+instance/
+**/dataset/
+**/dataset_*/
+**/external_datasets/
+
+**/data/*.db
+**/static/uploads/*

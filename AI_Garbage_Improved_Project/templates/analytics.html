@@ -1,0 +1,554 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analytics | EcoSort AI{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+.analytics-wrapper {
+    padding: 10px 5px 35px;
+}
+
+.analytics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.analytics-title {
+    color: #14532d;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.analytics-subtitle {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.analytics-card {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    height: 100%;
+    transition: 0.3s;
+}
+
+.analytics-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+}
+
+.analytics-label {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.analytics-number {
+    color: #14532d;
+    font-size: 32px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.analytics-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #dcfce7;
+    color: #15803d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.icon-blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.icon-orange {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+.icon-purple {
+    background: #f3e8ff;
+    color: #9333ea;
+}
+
+.chart-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    margin-bottom: 25px;
+}
+
+.chart-title {
+    color: #14532d;
+    font-size: 19px;
+    font-weight: 750;
+    margin-bottom: 20px;
+}
+
+.chart-container {
+    height: 320px;
+    position: relative;
+}
+
+.empty-state {
+    text-align: center;
+    color: #94a3b8;
+    padding: 35px;
+}
+
+.analytics-note {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    padding: 18px;
+    color: #166534;
+}
+
+@media(max-width:576px) {
+    .analytics-title {
+        font-size: 25px;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+
+    .analytics-number {
+        font-size: 27px;
+    }
+
+    .chart-card {
+        padding: 18px;
+    }
+}
+
+</style>
+
+
+<div class="analytics-wrapper">
+
+    <!-- HEADER -->
+
+    <div class="analytics-header">
+
+        <div>
+
+            <h1 class="analytics-title">
+                <i class="fas fa-chart-line me-2"></i>
+                Analytics Dashboard
+            </h1>
+
+            <p class="analytics-subtitle">
+                Analyze waste classification statistics
+                and recycling insights.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="btn btn-outline-success">
+
+            <i class="fas fa-arrow-left me-2"></i>
+            Dashboard
+
+        </a>
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-3 col-sm-6">
+
+            <div class="analytics-card">
+
+                <div class="analytics-icon">
+                    <i class="fas fa-images"></i>
+                </div>
+
+                <div class="analytics-label">
+                    Total Predictions
+                </div>
+
+                <div class="analytics-number">
+                    {{ total|default(0) }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3 col-sm-6">
+
+            <div class="analytics-card">
+
+                <div class="analytics-icon icon-blue">
+                    <i class="fas fa-recycle"></i>
+                </div>
+
+                <div class="analytics-label">
+                    Recyclable Items
+                </div>
+
+                <div class="analytics-number">
+                    {{ recyclable|default(0) }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3 col-sm-6">
+
+            <div class="analytics-card">
+
+                <div class="analytics-icon icon-orange">
+                    <i class="fas fa-leaf"></i>
+                </div>
+
+                <div class="analytics-label">
+                    Biodegradable Items
+                </div>
+
+                <div class="analytics-number">
+                    {{ biodegradable|default(0) }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3 col-sm-6">
+
+            <div class="analytics-card">
+
+                <div class="analytics-icon icon-purple">
+                    <i class="fas fa-trash-alt"></i>
+                </div>
+
+                <div class="analytics-label">
+                    Non-Recyclable Items
+                </div>
+
+                <div class="analytics-number">
+                    {{ non_recyclable|default(0) }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECYCLING PERCENTAGE -->
+
+    <div class="analytics-card mb-4">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+
+            <div>
+
+                <div class="analytics-label">
+                    Overall Recycling Percentage
+                </div>
+
+                <h3 class="analytics-number mb-0">
+                    {{ "%.1f"|format(recycling_percentage|default(0)) }}%
+                </h3>
+
+            </div>
+
+            <div class="analytics-icon">
+                <i class="fas fa-percentage"></i>
+            </div>
+
+        </div>
+
+        <div class="progress" style="height:12px;">
+
+            <div class="progress-bar bg-success"
+                 role="progressbar"
+                 style="width:{{ [100, [0, recycling_percentage|default(0)]|max]|min }}%;">
+
+            </div>
+
+        </div>
+
+        <small class="text-secondary mt-2 d-block">
+            Based on recorded recyclable classifications.
+        </small>
+
+    </div>
+
+
+    <!-- CATEGORY BAR CHART -->
+
+    <div class="chart-card">
+
+        <h5 class="chart-title">
+
+            <i class="fas fa-chart-bar me-2"></i>
+
+            Category-wise Waste Classification
+
+        </h5>
+
+        {% if categories %}
+
+        <div class="chart-container">
+
+            <canvas id="categoryChart"></canvas>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <i class="fas fa-chart-column fa-3x mb-3"></i>
+
+            <p>No classification data available.</p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- DOUGHNUT CHART -->
+
+    <div class="chart-card">
+
+        <h5 class="chart-title">
+
+            <i class="fas fa-chart-pie me-2"></i>
+
+            Waste Material Distribution
+
+        </h5>
+
+        {% if categories %}
+
+        <div class="chart-container">
+
+            <canvas id="distributionChart"></canvas>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            No distribution data available.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- INFORMATION -->
+
+    <div class="analytics-note">
+
+        <h6 class="fw-bold">
+
+            <i class="fas fa-info-circle me-2"></i>
+
+            Analytics Information
+
+        </h6>
+
+        <p class="mb-0 small">
+
+            These charts represent recorded waste classification
+            results. Recycling and biodegradability values are
+            based on the application's material guidance rules.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- CHART.JS -->
+
+{% if categories %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const labels = {{ categories|map(attribute='waste_category')|list|tojson }};
+
+const values = {{ categories|map(attribute='total')|list|tojson }};
+
+
+// BAR CHART
+
+new Chart(document.getElementById("categoryChart"), {
+
+    type: "bar",
+
+    data: {
+
+        labels: labels,
+
+        datasets: [{
+
+            label: "Number of Predictions",
+
+            data: values,
+
+            backgroundColor: "#16a34a",
+
+            borderColor: "#14532d",
+
+            borderWidth: 1,
+
+            borderRadius: 8,
+
+            maxBarThickness: 55
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+                display: true,
+                position: "top"
+            }
+
+        },
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true,
+
+                ticks: {
+                    precision: 0
+                }
+
+            },
+
+            x: {
+
+                grid: {
+                    display: false
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+
+// DOUGHNUT CHART
+
+new Chart(document.getElementById("distributionChart"), {
+
+    type: "doughnut",
+
+    data: {
+
+        labels: labels,
+
+        datasets: [{
+
+            label: "Waste Distribution",
+
+            data: values,
+
+            backgroundColor: [
+
+                "#16a34a",
+                "#2563eb",
+                "#f59e0b",
+                "#9333ea",
+                "#ef4444",
+                "#0d9488",
+                "#64748b",
+                "#84cc16",
+                "#ec4899",
+                "#0891b2",
+                "#a16207",
+                "#7c3aed",
+                "#ea580c",
+                "#475569"
+
+            ],
+
+            borderWidth: 2,
+
+            borderColor: "#ffffff"
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+                position: "bottom"
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endif %}
+
+{% endblock %}

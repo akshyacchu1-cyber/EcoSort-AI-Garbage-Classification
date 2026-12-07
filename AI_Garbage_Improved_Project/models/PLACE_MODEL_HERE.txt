@@ -1,0 +1,1 @@
+Run python download_assets.py to fetch model files.\n

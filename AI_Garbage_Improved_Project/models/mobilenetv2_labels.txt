@@ -1,0 +1,12 @@
+battery
+brown-glass
+cardboard
+clothes
+green-glass
+metal
+organic-waste
+paper
+plastic
+shoes
+trash
+white-glass

@@ -1,0 +1,7 @@
+Flask==3.0.3
+tensorflow==2.16.1
+keras==3.3.3
+numpy<2
+Pillow==10.4.0
+Werkzeug==3.0.3
+reportlab==4.2.2

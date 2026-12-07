@@ -1,0 +1,1 @@
+Upstream reference: https://github.com/jasimuddinrony/waste-classification\nFlask adaptation with added dashboard and PDF reports.\n

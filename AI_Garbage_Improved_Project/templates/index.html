@@ -1,0 +1,204 @@
+
+{% extends "base.html" %}
+
+{% block title %}Classify Waste | EcoSort AI{% endblock %}
+
+{% block content %}
+
+<section class="hero p-4 p-md-5 mb-4">
+
+    <span class="eyebrow">♻ SMART WASTE SEGREGATION</span>
+
+    <h1 class="display-6 fw-bold mt-3">
+        Know Your Waste.<br>
+        Sort It Smarter.
+    </h1>
+
+    <p class="lead text-secondary mt-3">
+        Upload a waste image and let EcoSort AI identify its material
+        using deep learning.
+    </p>
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="upload-panel mt-4">
+
+        <label class="form-label fw-semibold">
+            Select Waste Image
+        </label>
+
+        <input
+            class="form-control form-control-lg mb-3"
+            type="file"
+            name="image"
+            accept=".png,.jpg,.jpeg,.webp"
+            required
+        >
+
+        <button type="submit" class="btn btn-success btn-lg px-4">
+            ♻ Analyze Image
+        </button>
+
+        <p class="small text-secondary mt-3 mb-0">
+            PNG, JPG, JPEG or WEBP | Maximum 8 MB
+            <br>
+            Upload one clear image containing one waste item.
+        </p>
+
+    </form>
+
+</section>
+
+
+{% if result %}
+
+<section class="mb-4">
+
+    <h2 class="h4 fw-bold mb-3">
+        Prediction Results
+    </h2>
+
+    <div class="row g-4">
+
+        <!-- IMAGE AND CLASSIFICATION -->
+
+        <div class="col-lg-5">
+
+            <div class="result-card h-100">
+
+                <h5 class="fw-bold mb-3">
+                    Uploaded Image
+                </h5>
+
+                <img
+                    src="{{ result.image_url }}"
+                    class="img-fluid rounded-3 mb-4 w-100"
+                    alt="Uploaded waste image"
+                    style="max-height:300px; object-fit:contain;"
+                >
+
+                <span class="text-secondary small">
+                    AI-PREDICTED MATERIAL
+                </span>
+
+                <h3 class="fw-bold mt-2">
+                    {{ result.category }}
+                </h3>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Model Confidence</span>
+                    <strong>{{ "%.2f"|format(result.category_confidence) }}%</strong>
+                </div>
+
+                <div class="progress mb-3" style="height:12px;">
+                    <div
+                        class="progress-bar bg-success"
+                        role="progressbar"
+                        style="width:{{ result.category_confidence }}%;"
+                        aria-valuenow="{{ result.category_confidence }}"
+                        aria-valuemin="0"
+                        aria-valuemax="100">
+                    </div>
+                </div>
+
+                <a
+                    href="{{ url_for('download_report', record_id=result.record_id) }}"
+                    class="btn btn-outline-success w-100">
+                    Download PDF Report
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- WASTE GUIDANCE -->
+
+        <div class="col-lg-7">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <div class="result-card h-100">
+
+                        <div class="icon">🌿</div>
+
+                        <small class="text-secondary">
+                            BIODEGRADABILITY
+                        </small>
+
+                        <h4 class="fw-bold mt-2">
+                            {{ result.biodegradability }}
+                        </h4>
+
+                        <span class="badge text-bg-secondary">
+                            Rule-based guidance
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <div class="result-card h-100">
+
+                        <div class="icon">♻</div>
+
+                        <small class="text-secondary">
+                            RECYCLABILITY
+                        </small>
+
+                        <h4 class="fw-bold mt-2">
+                            {{ result.recyclability }}
+                        </h4>
+
+                        <span class="badge text-bg-secondary">
+                            Rule-based guidance
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECOMMENDATION -->
+
+            <div class="result-card mt-3">
+
+                <h5 class="fw-bold">
+                    💡 Waste Management Recommendation
+                </h5>
+
+                <p class="text-secondary mb-0">
+                    {{ result.note or "Follow local waste segregation guidelines for proper disposal." }}
+                </p>
+
+            </div>
+
+
+            <div class="alert alert-info mt-3">
+
+                <strong>Note:</strong>
+
+                The confidence score represents the model's
+                material classification confidence.
+
+                Biodegradability and recyclability are
+                rule-based guidance, not separate AI predictions.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}

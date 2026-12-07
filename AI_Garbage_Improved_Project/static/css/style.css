@@ -1,0 +1,259 @@
+
+/* ==========================================
+   ECOSORT AI - GLOBAL STYLESHEET
+   Green & White Responsive Theme
+========================================== */
+
+:root {
+    --primary: #14532d;
+    --primary-light: #15803d;
+    --accent: #22c55e;
+    --background: #f4f7f5;
+    --surface: #ffffff;
+    --text: #17251d;
+    --muted: #64748b;
+    --border: #e2eae4;
+}
+
+/* GLOBAL */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--primary);
+    box-shadow: 0 3px 15px rgba(0,0,0,.10);
+}
+
+.navbar-brand {
+    font-size: 21px;
+    letter-spacing: .3px;
+}
+
+.navbar .nav-link {
+    color: rgba(255,255,255,.85);
+    font-weight: 600;
+    transition: .2s;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #86efac;
+}
+
+/* HEADINGS */
+h1, h2, h3, h4, h5 {
+    color: var(--primary);
+    font-weight: 750;
+}
+
+.eyebrow {
+    color: var(--primary-light);
+    letter-spacing: .14em;
+    font-size: .75rem;
+    font-weight: 800;
+}
+
+/* HERO SECTION */
+.hero {
+    background: linear-gradient(135deg, #e8f5ec, #f8fbf8);
+    border: 1px solid #d7e8dc;
+    border-radius: 22px;
+    padding: 35px;
+}
+
+/* CARDS */
+.result-card,
+.stat-card,
+.admin-card,
+.section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 8px 25px rgba(20,60,35,.05);
+    transition: .25s ease;
+}
+
+.result-card:hover,
+.stat-card:hover,
+.admin-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(20,60,35,.09);
+}
+
+/* IMAGES */
+.result-card img {
+    max-height: 280px;
+    width: 100%;
+    object-fit: contain;
+    background: #f6f8f6;
+    border-radius: 12px;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ICONS */
+.icon {
+    font-size: 2rem;
+}
+
+/* STATISTICS */
+.stat-number {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* BUTTONS */
+.btn-success {
+    background: var(--primary-light);
+    border-color: var(--primary-light);
+    font-weight: 600;
+}
+
+.btn-success:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-success {
+    color: var(--primary-light);
+    border-color: var(--primary-light);
+    font-weight: 600;
+}
+
+.btn-outline-success:hover {
+    background: var(--primary-light);
+    border-color: var(--primary-light);
+}
+
+/* FORMS */
+.form-control,
+.form-select {
+    border: 1px solid #d5e2d8;
+    border-radius: 10px;
+    padding: 11px 13px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 .2rem rgba(34,197,94,.13);
+}
+
+/* PROGRESS */
+.progress {
+    height: 10px;
+    border-radius: 20px;
+    background: #e5eee7;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: var(--accent);
+}
+
+/* TABLES */
+.table {
+    --bs-table-bg: transparent;
+}
+
+.table thead th {
+    background: #f0fdf4;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+.table-hover tbody tr:hover {
+    background: #f0fdf4;
+}
+
+/* ALERTS */
+.alert {
+    border-radius: 12px;
+    border: none;
+}
+
+/* BADGES */
+.badge {
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+/* CHART CONTAINER */
+.chart-box {
+    position: relative;
+    width: 100%;
+    height: 320px;
+}
+
+/* FOOTER */
+footer {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* EMPTY STATES */
+.empty-state {
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .hero {
+        padding: 23px;
+    }
+
+    .stat-number {
+        font-size: 1.8rem;
+    }
+
+    .chart-box {
+        height: 270px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .result-card,
+    .stat-card,
+    .admin-card,
+    .section-card {
+        padding: 17px;
+    }
+
+    .chart-box {
+        height: 240px;
+    }
+}

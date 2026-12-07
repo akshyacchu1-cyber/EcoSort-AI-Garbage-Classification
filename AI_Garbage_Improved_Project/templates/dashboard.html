@@ -1,0 +1,482 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | EcoSort AI{% endblock %}
+
+{% block content %}
+
+<style>
+.dashboard-wrapper {
+    padding: 10px 5px 35px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.dashboard-title {
+    color: #14532d;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.dashboard-subtitle {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.new-prediction-btn {
+    background: linear-gradient(135deg,#15803d,#16a34a);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.new-prediction-btn:hover {
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(22,163,74,.2);
+}
+
+.stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    height: 100%;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+.stat-heading {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-number {
+    font-size: 34px;
+    font-weight: 800;
+    color: #14532d;
+    margin-top: 12px;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.icon-green { background: #dcfce7; color: #15803d; }
+.icon-blue { background: #dbeafe; color: #2563eb; }
+.icon-orange { background: #ffedd5; color: #ea580c; }
+.icon-purple { background: #f3e8ff; color: #9333ea; }
+
+.result-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+
+.section-heading {
+    font-size: 19px;
+    font-weight: 750;
+    color: #14532d;
+    margin-bottom: 20px;
+}
+
+.chart-container {
+    position: relative;
+    height: 320px;
+    width: 100%;
+}
+
+.recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.recent-item:last-child {
+    border-bottom: none;
+}
+
+.recent-category {
+    color: #14532d;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.recent-date {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.confidence-badge {
+    background: #dcfce7;
+    color: #166534;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.history-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #15803d;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.history-link:hover {
+    color: #14532d;
+    text-decoration: underline;
+}
+
+.empty-message {
+    color: #94a3b8;
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.quick-card {
+    display: block;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+    text-decoration: none;
+    height: 100%;
+    transition: .3s;
+}
+
+.quick-card:hover {
+    border-color: #16a34a;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(20,60,35,.06);
+}
+
+.quick-card i {
+    font-size: 25px;
+    color: #15803d;
+    margin-bottom: 12px;
+}
+
+.quick-card h6 {
+    color: #14532d;
+    font-weight: 700;
+}
+
+.quick-card p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+@media(max-width:576px) {
+    .dashboard-title { font-size: 25px; }
+    .stat-number { font-size: 28px; }
+    .result-card { padding: 18px; }
+    .chart-container { height: 250px; }
+}
+</style>
+
+<div class="dashboard-wrapper">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <div>
+            <h1 class="dashboard-title">
+                <i class="fas fa-chart-pie me-2"></i>
+                Dashboard
+            </h1>
+
+            <p class="dashboard-subtitle">
+                Welcome to EcoSort AI – Smart Waste Management System.
+            </p>
+        </div>
+
+        <a class="new-prediction-btn" href="{{ url_for('index') }}">
+            <i class="fas fa-cloud-upload-alt me-2"></i>
+            New Prediction
+        </a>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-icon icon-green">
+                    <i class="fas fa-images"></i>
+                </div>
+                <div class="stat-heading">Total Predictions</div>
+                <div class="stat-number">{{ total|default(0) }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-icon icon-blue">
+                    <i class="fas fa-recycle"></i>
+                </div>
+                <div class="stat-heading">Mapped Recyclable</div>
+                <div class="stat-number">{{ recyclable|default(0) }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-icon icon-orange">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="stat-heading">Mapped Biodegradable</div>
+                <div class="stat-number">{{ biodegradable|default(0) }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-icon icon-purple">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <div class="stat-heading">Recycling Percentage</div>
+                <div class="stat-number">
+                    {{ "%.1f"|format(recycling_percentage|default(0)|float) }}%
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MATERIAL ANALYTICS -->
+    <div class="result-card mb-4">
+
+        <h5 class="section-heading">
+            <i class="fas fa-chart-bar me-2"></i>
+            Predictions by Material
+        </h5>
+
+        {% if categories %}
+
+            <div class="chart-container">
+                <canvas id="categoryChart"></canvas>
+            </div>
+
+        {% else %}
+
+            <div class="empty-message">
+                <i class="fas fa-chart-column fa-3x mb-3"></i>
+                <p>No predictions available yet.</p>
+
+                <a href="{{ url_for('index') }}" class="btn btn-success">
+                    Start First Prediction
+                </a>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- RECENT PREDICTIONS -->
+    <div class="result-card mb-4">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+
+            <h5 class="section-heading mb-0">
+                <i class="fas fa-history me-2"></i>
+                Recent Predictions
+            </h5>
+
+            <a href="{{ url_for('history') }}" class="history-link mt-0">
+                View All <i class="fas fa-arrow-right ms-1"></i>
+            </a>
+
+        </div>
+
+        {% for r in recent|default([]) %}
+
+            <div class="recent-item">
+
+                <div>
+                    <div class="recent-category">
+                        <i class="fas fa-recycle me-2"></i>
+                        {{ r.waste_category }}
+                    </div>
+
+                    <div class="recent-date mt-1">
+                        <i class="far fa-clock me-1"></i>
+                        {{ r.created_at }}
+                    </div>
+                </div>
+
+                <div>
+                    <span class="confidence-badge">
+                        {{ "%.1f"|format(r.category_confidence|float) }}%
+                        Confidence
+                    </span>
+
+                    <a href="{{ url_for('download_report', record_id=r.id) }}"
+                       class="btn btn-sm btn-outline-success ms-2"
+                       title="Download PDF Report">
+                        <i class="fas fa-file-pdf"></i>
+                    </a>
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-message">
+                <i class="fas fa-inbox fa-3x mb-3"></i>
+                <p>No prediction history available.</p>
+
+                <a href="{{ url_for('index') }}" class="btn btn-success mt-2">
+                    Start First Prediction
+                </a>
+            </div>
+
+        {% endfor %}
+
+        <a href="{{ url_for('history') }}" class="history-link">
+            <i class="fas fa-list me-1"></i>
+            View Prediction History
+        </a>
+
+    </div>
+
+    <!-- QUICK ACCESS -->
+    <h5 class="section-heading mb-3">Quick Access</h5>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <a href="{{ url_for('index') }}" class="quick-card">
+                <i class="fas fa-camera"></i>
+                <h6>Waste Classification</h6>
+                <p>Upload and classify a waste image.</p>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{{ url_for('analytics') }}" class="quick-card">
+                <i class="fas fa-chart-line"></i>
+                <h6>Analytics</h6>
+                <p>Explore waste classification statistics.</p>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{{ url_for('impact') }}" class="quick-card">
+                <i class="fas fa-seedling"></i>
+                <h6>Impact Calculator</h6>
+                <p>View your recycling impact statistics.</p>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CHART.JS -->
+{% if categories %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const canvas = document.getElementById("categoryChart");
+
+    if (!canvas) return;
+
+    const categoryLabels =
+        {{ categories|map(attribute='waste_category')|list|tojson }};
+
+    const categoryValues =
+        {{ categories|map(attribute='total')|list|tojson }};
+
+    new Chart(canvas, {
+
+        type: "bar",
+
+        data: {
+            labels: categoryLabels,
+
+            datasets: [{
+                label: "Number of Predictions",
+                data: categoryValues,
+                backgroundColor: "#16a34a",
+                borderColor: "#14532d",
+                borderWidth: 1,
+                borderRadius: 8,
+                maxBarThickness: 55
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: true,
+                    position: "top"
+                },
+                tooltip: {
+                    enabled: true
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    },
+                    grid: {
+                        color: "#f1f5f9"
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+
+    });
+
+});
+</script>
+
+{% endif %}
+
+{% endblock %}

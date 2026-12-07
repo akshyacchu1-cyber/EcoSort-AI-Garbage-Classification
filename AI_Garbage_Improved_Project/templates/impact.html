@@ -1,0 +1,478 @@
+
+{% extends "base.html" %}
+
+{% block title %}Recycling Impact | EcoSort AI{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+.impact-wrapper {
+    padding: 10px 5px 35px;
+}
+
+.impact-header {
+    margin-bottom: 30px;
+}
+
+.impact-title {
+    color: #14532d;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.impact-subtitle {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.impact-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 25px;
+    height: 100%;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+    transition: .3s;
+}
+
+.impact-card:hover {
+    transform: translateY(-4px);
+}
+
+.impact-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.green-icon {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.blue-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.orange-icon {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+.purple-icon {
+    background: #f3e8ff;
+    color: #9333ea;
+}
+
+.impact-label {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.impact-number {
+    font-size: 34px;
+    font-weight: 800;
+    color: #14532d;
+    margin-top: 10px;
+}
+
+.impact-panel {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+    margin-top: 25px;
+}
+
+.panel-title {
+    color: #14532d;
+    font-size: 19px;
+    font-weight: 750;
+    margin-bottom: 22px;
+}
+
+.progress {
+    height: 15px;
+    border-radius: 20px;
+    background: #e2e8f0;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg,#16a34a,#4ade80);
+    border-radius: 20px;
+}
+
+.impact-message {
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    padding: 18px;
+    border-radius: 10px;
+    color: #166534;
+    margin-top: 25px;
+    line-height: 1.7;
+}
+
+.chart-container {
+    height: 320px;
+    position: relative;
+}
+
+.empty-state {
+    text-align: center;
+    color: #94a3b8;
+    padding: 35px;
+}
+
+.impact-note {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+@media(max-width:576px) {
+    .impact-title {
+        font-size: 25px;
+    }
+
+    .impact-number {
+        font-size: 28px;
+    }
+
+    .impact-panel {
+        padding: 18px;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+}
+
+</style>
+
+
+<div class="impact-wrapper">
+
+    <!-- HEADER -->
+
+    <div class="impact-header">
+
+        <h1 class="impact-title">
+            <i class="fas fa-leaf me-2"></i>
+            Recycling Impact Calculator
+        </h1>
+
+        <p class="impact-subtitle">
+            Understand the recycling potential of waste
+            identified by EcoSort AI.
+        </p>
+
+    </div>
+
+
+    <!-- IMPACT STATISTICS -->
+
+    <div class="row g-4">
+
+        <div class="col-md-3 col-sm-6">
+
+            <div class="impact-card">
+
+                <div class="impact-icon green-icon">
+                    <i class="fas fa-images"></i>
+                </div>
+
+                <div class="impact-label">
+                    Total Predictions
+                </div>
+
+                <div class="impact-number">
+                    {{ total|default(0) }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3 col-sm-6">
+
+            <div class="impact-card">
+
+                <div class="impact-icon blue-icon">
+                    <i class="fas fa-recycle"></i>
+                </div>
+
+                <div class="impact-label">
+                    Recyclable Items
+                </div>
+
+                <div class="impact-number">
+                    {{ recyclable|default(0) }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3 col-sm-6">
+
+            <div class="impact-card">
+
+                <div class="impact-icon orange-icon">
+                    <i class="fas fa-trash-alt"></i>
+                </div>
+
+                <div class="impact-label">
+                    Non-Recyclable Items
+                </div>
+
+                <div class="impact-number">
+                    {{ non_recyclable|default(0) }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3 col-sm-6">
+
+            <div class="impact-card">
+
+                <div class="impact-icon purple-icon">
+                    <i class="fas fa-percentage"></i>
+                </div>
+
+                <div class="impact-label">
+                    Recycling Percentage
+                </div>
+
+                <div class="impact-number">
+                    {{ "%.1f"|format(recycling_percentage|default(0)) }}%
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECYCLING PROGRESS -->
+
+    <div class="impact-panel">
+
+        <h5 class="panel-title">
+
+            <i class="fas fa-chart-line me-2"></i>
+            Recycling Progress
+
+        </h5>
+
+        <div class="d-flex justify-content-between mb-2">
+
+            <span class="fw-semibold text-success">
+                Recyclable Waste
+            </span>
+
+            <strong>
+                {{ "%.1f"|format(recycling_percentage|default(0)) }}%
+            </strong>
+
+        </div>
+
+        <div class="progress">
+
+            <div
+                class="progress-bar"
+                role="progressbar"
+                style="width:{{ [[recycling_percentage|default(0)|float, 0]|max, 100]|min }}%"
+                aria-valuenow="{{ recycling_percentage|default(0) }}"
+                aria-valuemin="0"
+                aria-valuemax="100">
+            </div>
+
+        </div>
+
+        <div class="impact-message">
+
+            <i class="fas fa-lightbulb me-2"></i>
+
+            <strong>Smart Recycling Insight</strong>
+
+            <p class="mb-0 mt-2">
+                EcoSort AI identifies recyclable materials and
+                provides waste segregation guidance to support
+                responsible waste management.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- MATERIAL DISTRIBUTION -->
+
+    <div class="impact-panel">
+
+        <h5 class="panel-title">
+
+            <i class="fas fa-chart-pie me-2"></i>
+            Material-wise Recycling Statistics
+
+        </h5>
+
+        {% if categories %}
+
+        <div class="chart-container">
+
+            <canvas id="impactChart"></canvas>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <i class="fas fa-chart-bar fa-3x mb-3"></i>
+
+            <p>No prediction data available yet.</p>
+
+            <a href="{{ url_for('index') }}"
+               class="btn btn-success">
+
+                Start Classification
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- INFORMATION -->
+
+    <div class="impact-panel">
+
+        <h5 class="panel-title">
+
+            <i class="fas fa-info-circle me-2"></i>
+            Understanding Your Impact
+
+        </h5>
+
+        <p class="impact-note mb-0">
+
+            The recycling percentage is calculated from
+            recorded recyclable classifications divided by
+            total predictions.
+
+            These values represent application statistics,
+            not actual measured reductions in landfill waste,
+            carbon emissions or environmental impact.
+
+            Actual recyclability depends on item condition
+            and local waste collection guidelines.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- CHART.JS -->
+
+{% if categories %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const labels = {{ categories|map(attribute='waste_category')|list|tojson }};
+
+const values = {{ categories|map(attribute='total')|list|tojson }};
+
+new Chart(document.getElementById("impactChart"), {
+
+    type: "doughnut",
+
+    data: {
+
+        labels: labels,
+
+        datasets: [{
+
+            label: "Waste Items",
+
+            data: values,
+
+            backgroundColor: [
+                "#16a34a",
+                "#2563eb",
+                "#f59e0b",
+                "#9333ea",
+                "#ef4444",
+                "#0d9488",
+                "#84cc16",
+                "#64748b",
+                "#ec4899",
+                "#0891b2",
+                "#a16207",
+                "#7c3aed",
+                "#ea580c",
+                "#475569"
+            ],
+
+            borderWidth: 2,
+
+            borderColor: "#ffffff",
+
+            hoverOffset: 8
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+                position: "bottom"
+            },
+
+            tooltip: {
+                enabled: true
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endif %}
+
+{% endblock %}

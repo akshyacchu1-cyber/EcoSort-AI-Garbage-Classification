@@ -1,0 +1,359 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .admin-wrapper { padding: 12px 4px 35px; }
+
+    .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 28px;
+    }
+
+    .admin-title {
+        color: #14532d;
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 6px;
+    }
+
+    .admin-subtitle { color: #64748b; font-size: 14px; }
+
+    .admin-badge {
+        background: #dcfce7;
+        color: #166534;
+        padding: 10px 17px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .admin-card, .section-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 17px;
+        padding: 23px;
+        height: 100%;
+        box-shadow: 0 5px 20px rgba(0,0,0,.04);
+    }
+
+    .admin-card {
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .admin-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,.08);
+    }
+
+    .admin-icon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 13px;
+        font-size: 21px;
+        margin-bottom: 17px;
+    }
+
+    .green-icon { background: #dcfce7; color: #15803d; }
+    .blue-icon { background: #dbeafe; color: #2563eb; }
+    .orange-icon { background: #ffedd5; color: #ea580c; }
+    .purple-icon { background: #f3e8ff; color: #9333ea; }
+
+    .card-label {
+        color: #64748b;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .card-number {
+        color: #14532d;
+        font-size: 32px;
+        font-weight: 800;
+        margin-top: 7px;
+    }
+
+    .section-title {
+        color: #14532d;
+        font-size: 19px;
+        font-weight: 750;
+        margin-bottom: 20px;
+    }
+
+    .chart-box { height: 320px; position: relative; }
+
+    .activity-item {
+        padding: 15px 0;
+        border-bottom: 1px solid #f1f5f9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .activity-item:last-child { border-bottom: none; }
+
+    .activity-name { color: #14532d; font-weight: 700; }
+
+    .activity-date { color: #64748b; font-size: 12px; margin-top: 4px; }
+
+    .table thead th {
+        background: #f0fdf4;
+        color: #14532d;
+        font-size: 13px;
+        padding: 14px;
+        white-space: nowrap;
+    }
+
+    .table tbody td {
+        padding: 14px;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 35px 15px;
+        color: #94a3b8;
+    }
+
+    @media(max-width:576px) {
+        .admin-title { font-size: 24px; }
+        .card-number { font-size: 27px; }
+        .admin-card, .section-card { padding: 17px; }
+        .chart-box { height: 250px; }
+    }
+</style>
+
+<div class="admin-wrapper">
+
+    <!-- HEADER -->
+    <div class="admin-header">
+        <div>
+            <h1 class="admin-title">
+                <i class="fas fa-user-shield me-2"></i>
+                Admin Dashboard
+            </h1>
+            <p class="admin-subtitle">
+                Manage and monitor the EcoSort AI waste classification system.
+            </p>
+        </div>
+
+        <span class="admin-badge">
+            <i class="fas fa-shield-alt me-1"></i>
+            Administrator
+        </span>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-xl-3 col-md-6">
+            <div class="admin-card">
+                <div class="admin-icon green-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="card-label">Registered Users</div>
+                <div class="card-number">
+                    {{ total_users|default(0) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="admin-card">
+                <div class="admin-icon blue-icon">
+                    <i class="fas fa-images"></i>
+                </div>
+                <div class="card-label">Total Predictions</div>
+                <div class="card-number">
+                    {{ total|default(0) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="admin-card">
+                <div class="admin-icon orange-icon">
+                    <i class="fas fa-recycle"></i>
+                </div>
+                <div class="card-label">Recyclable Waste</div>
+                <div class="card-number">
+                    {{ recyclable|default(0) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="admin-card">
+                <div class="admin-icon purple-icon">
+                    <i class="fas fa-trash-alt"></i>
+                </div>
+                <div class="card-label">Non-Recyclable Waste</div>
+                <div class="card-number">
+                    {{ non_recyclable|default(0) }}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CLASSIFICATION ANALYTICS -->
+    <div class="section-card mb-4">
+        <h5 class="section-title">
+            <i class="fas fa-chart-bar me-2"></i>
+            Waste Classification Analytics
+        </h5>
+
+        {% if categories %}
+            <div class="chart-box">
+                <canvas id="adminChart"></canvas>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-chart-column fa-3x mb-3"></i>
+                <p>No classification statistics available yet.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- RECENT ACTIVITIES -->
+    <div class="section-card mb-4">
+        <h5 class="section-title">
+            <i class="fas fa-history me-2"></i>
+            Recent Prediction Activities
+        </h5>
+
+        {% for activity in recent_activity|default([]) %}
+            <div class="activity-item">
+                <div>
+                    <div class="activity-name">
+                        <i class="fas fa-recycle me-2"></i>
+                        {{ activity.waste_category }}
+                    </div>
+                    <div class="activity-date">
+                        {{ activity.created_at }}
+                    </div>
+                </div>
+
+                <span class="badge bg-success">
+                    {{ "%.1f"|format(activity.category_confidence|float) }}%
+                </span>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-inbox fa-2x mb-2"></i>
+                <p>No recent activities available.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- USER MANAGEMENT -->
+    <div class="section-card">
+        <h5 class="section-title">
+            <i class="fas fa-user-cog me-2"></i>
+            User Management
+        </h5>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Account Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for user in users|default([]) %}
+                        <tr>
+                            <td>{{ user.id }}</td>
+                            <td>
+                                <strong>{{ user.username }}</strong>
+                            </td>
+                            <td>{{ user.email }}</td>
+                            <td>
+                                <span class="badge bg-success">Active</span>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-4">
+                                No user records available.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- CHART -->
+{% if categories %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const canvas = document.getElementById("adminChart");
+
+    if (!canvas) return;
+
+    const labels = {{ categories|map(attribute='waste_category')|list|tojson }};
+    const values = {{ categories|map(attribute='total')|list|tojson }};
+
+    new Chart(canvas, {
+        type: "bar",
+
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Total Predictions",
+                data: values,
+                backgroundColor: "#16a34a",
+                borderColor: "#14532d",
+                borderWidth: 1,
+                borderRadius: 8,
+                maxBarThickness: 55
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: true,
+                    position: "top"
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+
+});
+</script>
+{% endif %}
+
+{% endblock %}
